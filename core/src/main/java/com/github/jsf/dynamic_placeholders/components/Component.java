@@ -4,7 +4,7 @@ import com.github.jsf.dynamic_placeholders.names.UName;
 import com.github.jsf.scanners.beans.Range;
 
 import java.util.List;
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public abstract class Component<R> {
     private final UName name;
@@ -37,44 +37,40 @@ public abstract class Component<R> {
         return range.end();
     }
 
-    public Optional<Parameter<?>> getParameter(UName name) {
+    public OptionalValue<Parameter<?>> getParameter(UName name) {
         for (Parameter<?> parameter : parameters) {
             String paramName = parameter.name();
-            if (name.is(paramName)) return Optional.of(parameter);
+            if (name.is(paramName)) return OptionalValue.of(parameter);
         }
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 
-    public Optional<Parameter<?>> getParameter(String name) {
+    public OptionalValue<Parameter<?>> getParameter(String name) {
         for (Parameter<?> parameter : parameters) {
             String paramName = parameter.name();
-            if (paramName.equalsIgnoreCase(name)) return Optional.of(parameter);
+            if (paramName.equalsIgnoreCase(name)) return OptionalValue.of(parameter);
         }
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 
-    public Optional<Object> get(String name) {
+    public OptionalValue<Object> get(String name) {
         return getParameter(name)
                 .map(Parameter::value);
     }
 
-    public Optional<Object> get(UName name) {
+    public OptionalValue<Object> get(UName name) {
         return getParameter(name)
                 .map(Parameter::value);
     }
 
-    public <T> Optional<T> as(String name, Class<T> type) {
+    public <T> OptionalValue<T> as(String name, Class<T> type) {
         return getParameter(name)
-                .map(Parameter::value)
-                .filter(type::isInstance)
-                .map(type::cast);
+                .flatMap(par -> par.value(type));
     }
 
-    public <T> Optional<T> as(UName name, Class<T> type) {
+    public <T> OptionalValue<T> as(UName name, Class<T> type) {
         return getParameter(name)
-                .map(Parameter::value)
-                .filter(type::isInstance)
-                .map(type::cast);
+                .flatMap(par -> par.value(type));
     }
 
     public abstract R evaluate();

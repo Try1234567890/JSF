@@ -7,18 +7,17 @@ import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.Parame
 import com.github.jsf.dynamic_placeholders.phases.resolution.scanner.beans.DPDelimiterSet;
 import com.github.jsf.text.Text;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class DynPlaceholderType extends ParameterType<String> {
 
     @Override
-    protected Optional<String> _is(Text str, DPDelimiterSet set) {
+    protected OptionalValue<String> _is(Text str, DPDelimiterSet set) {
         Formatter formatter = new Formatter(str, set);
         if (formatter.matchesDynamicPlaceholder()) {
             return formatter.asDynamicPlaceholder()
                     .map(DynamicPlaceholder::evaluate);
         }
-        return Optional.empty();
+        return OptionalValue.empty();
     }
-
 }

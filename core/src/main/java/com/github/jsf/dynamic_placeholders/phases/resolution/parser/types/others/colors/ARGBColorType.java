@@ -7,21 +7,21 @@ import com.github.jsf.scanners.delimiters.ComponentDelimiter;
 import com.github.jsf.scanners.delimiters.Delimiter;
 import com.github.jsf.text.Text;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class ARGBColorType extends ColorType {
     public static final UName ARGB_DELIMITER_IDENTIFIER = new UName("ARGB_DELIMITER");
     public static final ComponentDelimiter ARGB_DELIMITER_DEFAULT_VALUE = Delimiter.of("argb:[", "]");
 
     @Override
-    protected Optional<Color> _is(Text str, DPDelimiterSet set) {
+    protected OptionalValue<Color> _is(Text str, DPDelimiterSet set) {
         ComponentDelimiter delimiter = getDelimiter(set);
 
         if (seamsARGB(str, delimiter)) {
             Color color = Color.ofARGB(getARGBChannels(str, delimiter));
-            return Optional.of(color);
+            return OptionalValue.of(color);
         }
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 
     private int[] getARGBChannels(Text str, ComponentDelimiter delimiter) {
@@ -52,7 +52,7 @@ public class ARGBColorType extends ColorType {
     }
 
     private ComponentDelimiter getDelimiter(DPDelimiterSet set) {
-        return set.retrieve(ARGB_DELIMITER_IDENTIFIER)
+        return set.getValue(ARGB_DELIMITER_IDENTIFIER)
                 .filter(del -> del instanceof ComponentDelimiter)
                 .map(del -> (ComponentDelimiter) del)
                 .orElse(ARGB_DELIMITER_DEFAULT_VALUE);

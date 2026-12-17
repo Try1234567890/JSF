@@ -5,31 +5,21 @@ import com.github.jsf.dynamic_placeholders.phases.resolution.scanner.beans.DPDel
 import com.github.jsf.text.Text;
 
 import javax.swing.*;
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public abstract class NumberType<N extends Number> extends ParameterType<N> {
 
     protected abstract N parse(Text str) throws NumberFormatException;
 
     @Override
-    protected Optional<N> _is(Text str, DPDelimiterSet set) {
+    protected OptionalValue<N> _is(Text str, DPDelimiterSet set) {
         if (str.matches("\\d+")) {
             try {
                 N number = parse(str);
-                return Optional.ofNullable(number);
+                return OptionalValue.of(number);
             } catch (NumberFormatException _) {
             }
         }
-        return Optional.empty();
-    }
-
-    @Override
-    public <O_T> Optional<O_T> as(N value, Class<? extends O_T> type) {
-        if (String.class.isAssignableFrom(type)) {
-            String string = value.toString();
-            return Optional.of((O_T) string);
-        }
-
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 }

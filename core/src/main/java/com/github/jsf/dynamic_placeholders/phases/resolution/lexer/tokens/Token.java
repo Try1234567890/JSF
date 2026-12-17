@@ -1,6 +1,6 @@
 package com.github.jsf.dynamic_placeholders.phases.resolution.lexer.tokens;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class Token {
     private final TokenType type;
@@ -20,8 +20,8 @@ public class Token {
         return type;
     }
 
-    public Optional<String> value() {
-        return Optional.ofNullable(value);
+    public OptionalValue<String> value() {
+        return OptionalValue.of(value);
     }
 
     @Override

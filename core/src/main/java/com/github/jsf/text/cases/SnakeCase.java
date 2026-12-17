@@ -10,6 +10,11 @@ public class SnakeCase implements TextCase {
     }
 
     @Override
+    public boolean hasCase(String text) {
+        return isSnakeCase(text);
+    }
+
+    @Override
     public String[] toSpaceCase(String text) {
         return getWords(text, '_');
     }

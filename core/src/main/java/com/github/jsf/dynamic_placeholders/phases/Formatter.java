@@ -13,11 +13,11 @@ import com.github.jsf.dynamic_placeholders.phases.resolution.scanner.beans.Index
 import com.github.jsf.scanners.beans.IndexedComponent;
 import com.github.jsf.scanners.impls.DelimiterScanner;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class Formatter {
     private final Text text;
@@ -34,8 +34,8 @@ public class Formatter {
     private Text formattedText;
 
     public Formatter(Text text, DPDelimiterSet delimiters) {
-        this.text = Preconditions.parameterNotNull(text, "text");
-        this.delimiters = Preconditions.parameterNotNull(delimiters, "delimiters");
+        this.text = Preconditions.notNullArgument(text, "text");
+        this.delimiters = Preconditions.notNullArgument(delimiters, "delimiters");
 
         this.scanner = new DPScanner(text, delimiters);
         this.actions = new DelimiterScanner(text, delimiters.getActions());
@@ -105,7 +105,7 @@ public class Formatter {
      * @return {@code true} if the text matches a dynamic placeholder.
      */
     public boolean matchesDynamicPlaceholder() {
-        Optional<IndexedDPComponent> placeholder = scanner.scanFirst();
+        OptionalValue<IndexedDPComponent> placeholder = scanner.scanFirst();
         return placeholder
                 .map(component -> component.start() == 0 && component.end() == text.length())
                 .orElse(false);
@@ -117,7 +117,7 @@ public class Formatter {
      * @return {@code true} if the text matches an action.
      */
     public boolean matchesAction() {
-        Optional<IndexedComponent> action = actions.scanFirst();
+        OptionalValue<IndexedComponent> action = actions.scanFirst();
         return action
                 .map(component -> component.start() == 0 && component.end() == text.length())
                 .orElse(false);
@@ -129,7 +129,7 @@ public class Formatter {
      * @return {@code true} if the text matches a condition.
      */
     public boolean matchesCondition() {
-        Optional<IndexedComponent> condition = conditions.scanFirst();
+        OptionalValue<IndexedComponent> condition = conditions.scanFirst();
         return condition
                 .map(component -> component.start() == 0 && component.end() == text.length())
                 .orElse(false);
@@ -141,7 +141,7 @@ public class Formatter {
      * @return {@code true} if the text matches a function.
      */
     public boolean matchesFunction() {
-        Optional<IndexedComponent> function = functions.scanFirst();
+        OptionalValue<IndexedComponent> function = functions.scanFirst();
         return function
                 .map(component -> component.start() == 0 && component.end() == text.length())
                 .orElse(false);
@@ -156,44 +156,44 @@ public class Formatter {
         return scanner.hasNext();
     }
 
-    public Optional<Action> asAction() {
+    public OptionalValue<Action> asAction() {
         if (!matchesAction()) {
-            return Optional.empty();
+            return OptionalValue.empty();
         }
         return asComponent(actions, ic -> new DPActionLexer(ic, delimiters), tokens -> new DPActionParser(tokens, delimiters));
     }
 
-    public Optional<Condition> asCondition() {
+    public OptionalValue<Condition> asCondition() {
         if (!matchesCondition()) {
-            return Optional.empty();
+            return OptionalValue.empty();
         }
         return asComponent(conditions, ic -> new DPConditionLexer(ic, delimiters), tokens -> new DPConditionParser(tokens, delimiters));
     }
 
-    public Optional<Function> asFunction() {
+    public OptionalValue<Function> asFunction() {
         if (!matchesFunction()) {
-            return Optional.empty();
+            return OptionalValue.empty();
         }
         return asComponent(functions, ic -> new DPFunctionLexer(ic, delimiters), tokens -> new DPFunctionParser(tokens, delimiters));
     }
 
-    public Optional<DynamicPlaceholder> asDynamicPlaceholder() {
+    public OptionalValue<DynamicPlaceholder> asDynamicPlaceholder() {
         if (!matchesDynamicPlaceholder()) {
-            return Optional.empty();
+            return OptionalValue.empty();
         }
-        Optional<IndexedDPComponent> dynPL = scanner.scanFirst();
-        if (dynPL.isEmpty()) return Optional.empty();
+        OptionalValue<IndexedDPComponent> dynPL = scanner.scanFirst();
+        if (dynPL.isEmpty()) return OptionalValue.empty();
         Tokens tokens = new DPLexer(dynPL.get(), delimiters).tokenize();
-        return Optional.ofNullable(new DPParser(tokens, delimiters).parse());
+        return OptionalValue.of(new DPParser(tokens, delimiters).parse());
     }
 
-    private <T extends Component<?>> Optional<T> asComponent(DelimiterScanner scanner,
+    private <T extends Component<?>> OptionalValue<T> asComponent(DelimiterScanner scanner,
                                                              java.util.function.Function<IndexedComponent, DPComponentLexer> lexer,
                                                              java.util.function.Function<Tokens, DPComponentParser<T>> parser) {
-        Optional<IndexedComponent> component = scanner.scanFirst();
-        if (component.isEmpty()) return Optional.empty();
+        OptionalValue<IndexedComponent> component = scanner.scanFirst();
+        if (component.isEmpty()) return OptionalValue.empty();
         Tokens tokens = lexer.apply(component.get()).tokenize();
-        return Optional.ofNullable(parser.apply(tokens).parse());
+        return OptionalValue.of(parser.apply(tokens).parse());
     }
 
     /**

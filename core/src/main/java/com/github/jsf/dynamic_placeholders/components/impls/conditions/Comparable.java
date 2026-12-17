@@ -4,7 +4,7 @@ import com.github.jsf.dynamic_placeholders.components.Parameter;
 import com.github.jsf.dynamic_placeholders.names.UName;
 
 import java.util.List;
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public interface Comparable {
 
@@ -12,17 +12,17 @@ public interface Comparable {
 
     List<Parameter<?>> parameters();
 
-    default Optional<Comparator> comparator() {
+    default OptionalValue<Comparator> comparator() {
         try {
             return parameters()
                     .stream()
                     .filter(parameter -> COMPARATOR.is(parameter.name()))
-                    .map(parameter -> parameter.as(String.class).orElse(""))
+                    .map(parameter -> parameter.value(String.class).orElse(""))
                     .map(Comparator::matches)
                     .findFirst()
-                    .orElse(Optional.empty());
+                    .orElse(OptionalValue.empty());
         } catch (Exception _) {
-            return Optional.empty();
+            return OptionalValue.empty();
         }
     }
 }

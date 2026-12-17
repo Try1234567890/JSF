@@ -2,14 +2,14 @@ package com.github.jsf.text.searches.delimiters;
 
 import com.github.jsf.scanners.delimiters.Delimiter;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public final class ReverseCharacterSearchWithDelimiters extends ReverseSearchWithDelimiters {
     private final char character;
 
     private ReverseCharacterSearchWithDelimiters(char[] text, char character, int offset, int length, Delimiter[] delimiters) {
         super(text, offset, length, delimiters);
-        this.character = Preconditions.parameterNotNull(character, "character");
+        this.character = Preconditions.notNullArgument(character, "character");
     }
 
     public static ReverseCharacterSearchWithDelimiters of(char[] text, char character, int offset, int length, Delimiter... delimiters) {
@@ -17,11 +17,11 @@ public final class ReverseCharacterSearchWithDelimiters extends ReverseSearchWit
     }
 
     public static ReverseCharacterSearchWithDelimiters of(Text text, char character, int offset, int length, Delimiter... delimiters) {
-        return new ReverseCharacterSearchWithDelimiters(Preconditions.parameterNotNull(text, "text").toCharArray(), character, offset, length, delimiters);
+        return new ReverseCharacterSearchWithDelimiters(Preconditions.notNullArgument(text, "text").toCharArray(), character, offset, length, delimiters);
     }
 
     public static ReverseCharacterSearchWithDelimiters of(String text, char character, int offset, int length, Delimiter... delimiters) {
-        return new ReverseCharacterSearchWithDelimiters(Preconditions.parameterNotNull(text, "text").toCharArray(), character, offset, length, delimiters);
+        return new ReverseCharacterSearchWithDelimiters(Preconditions.notNullArgument(text, "text").toCharArray(), character, offset, length, delimiters);
     }
 
     public char character() {

@@ -7,22 +7,22 @@ import com.github.jsf.scanners.Scanner;
 import com.github.jsf.scanners.beans.IndexedComponent;
 import com.github.jsf.scanners.delimiters.StringDelimiter;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.List;
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class SplitterScanner extends Scanner<IndexedComponent> {
     private final StringDelimiter splitter;
 
     public SplitterScanner(Text text, ScannerOptions options, StringDelimiter splitter) throws NullPointerException, IllegalArgumentException {
         super(text, options);
-        this.splitter = Preconditions.parameterNotNull(splitter, "splitter");
+        this.splitter = Preconditions.notNullArgument(splitter, "splitter");
     }
 
     public SplitterScanner(Text text, StringDelimiter splitter) throws NullPointerException, IllegalArgumentException {
         super(text);
-        this.splitter = Preconditions.parameterNotNull(splitter, "splitter");
+        this.splitter = Preconditions.notNullArgument(splitter, "splitter");
     }
 
 
@@ -31,24 +31,24 @@ public class SplitterScanner extends Scanner<IndexedComponent> {
     }
 
     @Override
-    public Optional<IndexedComponent> scanFirst(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedComponent> scanFirst(int offset, int length) throws IllegalComponentException {
         String splitStr = getSplitter().value();
         int splitterIndex = text().indexOfNonBetween(splitStr, offset, length, options().EXCLUDERS.toArray(new Delimiter[0]));
-        if (splitterIndex == -1) return Optional.empty();
+        if (splitterIndex == -1) return OptionalValue.empty();
 
         Text component = text().subtext(offset, splitterIndex);
-        return Optional.of(new IndexedComponent(component, offset, splitterIndex));
+        return OptionalValue.of(new IndexedComponent(component, offset, splitterIndex));
     }
 
     @Override
-    public Optional<IndexedComponent> scanLast(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedComponent> scanLast(int offset, int length) throws IllegalComponentException {
         String splitStr = getSplitter().value();
         int splitterIndex = text().lastIndexOfNonBetween(splitStr, offset, length, options().EXCLUDERS.toArray(new Delimiter[0]));
-        if (splitterIndex == -1) return Optional.empty();
+        if (splitterIndex == -1) return OptionalValue.empty();
         int componentStart = splitterIndex - splitStr.length();
 
         Text component = text().subtext(componentStart, length);
-        return Optional.of(new IndexedComponent(component, componentStart, length));
+        return OptionalValue.of(new IndexedComponent(component, componentStart, length));
     }
 
     @Override

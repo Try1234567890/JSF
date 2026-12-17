@@ -8,10 +8,10 @@ import com.github.jsf.scanners.ScannerOptions;
 import com.github.jsf.scanners.beans.IndexedComponent;
 import com.github.jsf.scanners.impls.DelimiterScanner;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.List;
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 /**
  * DPScanner, that stands for {@code Dynamic Placeholder Scanner}, is the scanner
@@ -31,16 +31,16 @@ public class DPScanner extends Scanner<IndexedDPComponent> {
                 .newExcluder(set.getActions())
                 .newExcluder(set.getConditions())
                 .newExcluder(set.getFunctions()), set.getPlaceholders());
-        this.set = Preconditions.parameterNotNull(set, "set");
+        this.set = Preconditions.notNullArgument(set, "set");
     }
 
     @Override
-    public Optional<IndexedDPComponent> scanFirst(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedDPComponent> scanFirst(int offset, int length) throws IllegalComponentException {
         return scanner.scanFirst(offset, length).map(this::scanPlaceholder);
     }
 
     @Override
-    public Optional<IndexedDPComponent> scanLast(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedDPComponent> scanLast(int offset, int length) throws IllegalComponentException {
         return scanner.scanLast(offset, length).map(this::scanPlaceholder);
     }
 

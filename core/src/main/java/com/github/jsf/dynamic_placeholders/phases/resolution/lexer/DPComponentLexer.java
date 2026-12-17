@@ -9,7 +9,7 @@ import com.github.jsf.scanners.beans.IndexedComponent;
 import com.github.jsf.scanners.delimiters.Delimiter;
 import com.github.jsf.scanners.delimiters.StringDelimiter;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -28,12 +28,12 @@ public class DPComponentLexer extends Lexer {
                             TokenType close,
                             DPDelimiterSet set) {
         super(component, delimiter, set);
-        this.delimiter = Preconditions.parameterNotNull(delimiter, "delimiter");
+        this.delimiter = Preconditions.notNullArgument(delimiter, "delimiter");
         this.parametersDelimiter = set.getParams();
         this.splitter = set.getParamsSplitter();
         this.assigner = set.getParamsAssigner();
-        this.open = Preconditions.parameterNotNull(open, "open");
-        this.close = Preconditions.parameterNotNull(close, "close");
+        this.open = Preconditions.notNullArgument(open, "open");
+        this.close = Preconditions.notNullArgument(close, "close");
     }
 
     public Delimiter delimiter() {

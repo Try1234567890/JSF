@@ -6,7 +6,7 @@ import com.github.jsf.scanners.IllegalComponentException;
 import com.github.jsf.scanners.beans.IndexedComponent;
 import com.github.jsf.text.Text;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class BalancedDelimiterScanner extends DelimiterScanner {
 
@@ -19,7 +19,7 @@ public class BalancedDelimiterScanner extends DelimiterScanner {
     }
 
     @Override
-    public Optional<IndexedComponent> scanFirst(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedComponent> scanFirst(int offset, int length) throws IllegalComponentException {
         Delimiter[] excluders = options().EXCLUDERS.toArray(new Delimiter[0]);
         Text text = text();
         String open = getDelimiter().open(), close = getDelimiter().close();
@@ -48,7 +48,7 @@ public class BalancedDelimiterScanner extends DelimiterScanner {
                 if (depth == 0) {
                     int endIndex = closeIndex + closeLen;
                     Text component = text.subtext(outerOpenDelIndex, endIndex);
-                    return Optional.of(new IndexedComponent(component, outerOpenDelIndex, endIndex));
+                    return OptionalValue.of(new IndexedComponent(component, outerOpenDelIndex, endIndex));
                 }
 
                 index = closeIndex + closeLen;
@@ -60,11 +60,11 @@ public class BalancedDelimiterScanner extends DelimiterScanner {
                     " there is an opening delimiter (\"" + open + "\") with no matching closing delimiter (\"" + close + "\").");
         }
 
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 
     @Override
-    public Optional<IndexedComponent> scanLast(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedComponent> scanLast(int offset, int length) throws IllegalComponentException {
         Text text = text();
         String open = getDelimiter().open(), close = getDelimiter().close();
         int textLen = text.length(), closeLen = close.length();
@@ -89,7 +89,7 @@ public class BalancedDelimiterScanner extends DelimiterScanner {
 
                 if (depth == 0) {
                     Text component = text.subtext(openIndex, outerCloseDelIndex);
-                    return Optional.of(new IndexedComponent(component, openIndex, outerCloseDelIndex));
+                    return OptionalValue.of(new IndexedComponent(component, openIndex, outerCloseDelIndex));
                 }
 
                 index = (textLen - openIndex);
@@ -101,7 +101,7 @@ public class BalancedDelimiterScanner extends DelimiterScanner {
                     " there is an closing delimiter (\"" + close + "\") with no matching opening delimiter (\"" + open + "\").");
         }
 
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 }
 

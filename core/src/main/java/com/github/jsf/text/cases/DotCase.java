@@ -10,6 +10,11 @@ public class DotCase implements TextCase {
     }
 
     @Override
+    public boolean hasCase(String text) {
+        return isDotCase(text);
+    }
+
+    @Override
     public String[] toSpaceCase(String text) {
         return getWords(text, '.');
     }

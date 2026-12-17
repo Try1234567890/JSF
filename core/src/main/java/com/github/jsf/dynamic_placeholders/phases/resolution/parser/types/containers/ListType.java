@@ -12,7 +12,7 @@ import com.github.jsf.text.Text;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class ListType extends ParameterType<List<Object>> {
     public static final UName LIST_DELIMITER_ID = new UName("LIST_DELIMITER");
@@ -22,16 +22,16 @@ public class ListType extends ParameterType<List<Object>> {
     public static final StringDelimiter LIST_SPLITTER_DEFAULT_VALUE = Delimiter.of(",");
 
     @Override
-    protected Optional<List<Object>> _is(Text str, DPDelimiterSet set) {
-        Delimiter delimiter = set.retrieve(LIST_DELIMITER_ID).orElse(LIST_DELIMITER_DEFAULT_VALUE);
+    protected OptionalValue<List<Object>> _is(Text str, DPDelimiterSet set) {
+        Delimiter delimiter = set.getValue(LIST_DELIMITER_ID).orElse(LIST_DELIMITER_DEFAULT_VALUE);
 
         if (str.startsWith(delimiter.open())
                 && str.endsWith(delimiter.close())) {
             Text text = str.subtext(1, str.length() - 1);
-            return Optional.of(parseValues(text, set));
+            return OptionalValue.of(parseValues(text, set));
         }
 
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 
     private List<Object> parseValues(Text text, DPDelimiterSet set) {
@@ -48,7 +48,7 @@ public class ListType extends ParameterType<List<Object>> {
     }
 
     private StringDelimiter getSplitter(DPDelimiterSet set) {
-        Delimiter delimiter = set.retrieve(LIST_SPLITTER_ID).orElse(LIST_SPLITTER_DEFAULT_VALUE);
+        Delimiter delimiter = set.getValue(LIST_SPLITTER_ID).orElse(LIST_SPLITTER_DEFAULT_VALUE);
         return delimiter instanceof StringDelimiter ? (StringDelimiter) delimiter : LIST_SPLITTER_DEFAULT_VALUE;
     }
 }

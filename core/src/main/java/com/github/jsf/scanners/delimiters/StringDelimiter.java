@@ -1,11 +1,11 @@
 package com.github.jsf.scanners.delimiters;
 
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public record StringDelimiter(String value) implements Delimiter {
 
     public StringDelimiter(String value) {
-        this.value = Preconditions.parameterNotNull(value, "value").trim();
+        this.value = Preconditions.notNullArgument(value, "value").trim();
     }
 
     @Override

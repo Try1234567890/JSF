@@ -10,6 +10,11 @@ public class TrainCase implements TextCase {
     }
 
     @Override
+    public boolean hasCase(String text) {
+        return isTrainCase(text);
+    }
+
+    @Override
     public String[] toSpaceCase(String text) {
         return getWords(text, '-');
     }

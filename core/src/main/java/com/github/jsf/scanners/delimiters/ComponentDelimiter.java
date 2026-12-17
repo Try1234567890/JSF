@@ -1,6 +1,6 @@
 package com.github.jsf.scanners.delimiters;
 
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public record ComponentDelimiter(String open, String close) implements Delimiter {
 
@@ -13,7 +13,7 @@ public record ComponentDelimiter(String open, String close) implements Delimiter
      * @throws NullPointerException         if the open or close delimiter is null or empty.
      */
     public ComponentDelimiter(String open, String close) {
-        this.open = Delimiter.containsOnlyAllowedCharacters(Preconditions.parameterNotNull(open, "open").trim(), ILLEGAL_CHARS);
-        this.close = Delimiter.containsOnlyAllowedCharacters(Preconditions.parameterNotNull(close, "close").trim(), ILLEGAL_CHARS);
+        this.open = Delimiter.containsOnlyAllowedCharacters(Preconditions.notNullArgument(open, "open").trim(), ILLEGAL_CHARS);
+        this.close = Delimiter.containsOnlyAllowedCharacters(Preconditions.notNullArgument(close, "close").trim(), ILLEGAL_CHARS);
     }
 }

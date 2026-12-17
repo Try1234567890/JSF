@@ -2,7 +2,7 @@ package com.github.jsf.dynamic_placeholders.components.impls.conditions;
 
 import com.github.jsf.text.searches.Search;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public enum Comparator {
 
@@ -22,13 +22,13 @@ public enum Comparator {
         return symbol;
     }
 
-    public static Optional<Comparator> matches(String symbol) {
+    public static OptionalValue<Comparator> matches(String symbol) {
         for (Comparator comparator : values()) {
             String currName = comparator.name();
             String currSymbol = comparator.symbol;
-            if (symbol.equals(currSymbol) || symbol.equalsIgnoreCase(currName)) return Optional.of(comparator);
+            if (symbol.equals(currSymbol) || symbol.equalsIgnoreCase(currName)) return OptionalValue.of(comparator);
         }
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 
     /**
@@ -44,17 +44,17 @@ public enum Comparator {
      * </pre>
      *
      * @param text the text where to extract the comparator
-     * @return the comparator if found, otherwise {@link Optional#empty()}
+     * @return the comparator if found, otherwise {@link OptionalValue#empty()}
      */
-    public static Optional<Comparator> find(String text) {
-        if (text.isEmpty()) return Optional.empty();
+    public static OptionalValue<Comparator> find(String text) {
+        if (text.isEmpty()) return OptionalValue.empty();
         char[] textArray = text.toCharArray();
 
         for (Comparator comparator : values()) {
             char[] sequence = comparator.symbol().toCharArray();
-            if (Search.matches(textArray, sequence, 0)) return Optional.of(comparator);
+            if (Search.matches(textArray, sequence, 0)) return OptionalValue.of(comparator);
         }
 
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 }

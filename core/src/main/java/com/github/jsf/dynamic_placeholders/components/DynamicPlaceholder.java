@@ -4,7 +4,7 @@ import com.github.jsf.dynamic_placeholders.components.impls.actions.Action;
 import com.github.jsf.dynamic_placeholders.components.impls.conditions.Condition;
 import com.github.jsf.dynamic_placeholders.components.impls.functions.Function;
 import com.github.jsf.scanners.beans.Range;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.Collections;
 import java.util.List;
@@ -18,9 +18,9 @@ public class DynamicPlaceholder extends Component<String> {
 
     public DynamicPlaceholder(Action action, List<Condition> conditions, List<Function> functions, Range range) {
         super(action.name(), new ComponentsInfo(Collections.emptyList(), range));
-        this.action = Preconditions.simpleParameterNotNull(action, "action");
-        this.conditions = Preconditions.simpleParameterNotNull(conditions, "conditions");
-        this.functions = Preconditions.simpleParameterNotNull(functions, "functions");
+        this.action = Preconditions.notNullArgument(action, "action");
+        this.conditions = Preconditions.notNullArgument(conditions, "conditions");
+        this.functions = Preconditions.notNullArgument(functions, "functions");
     }
 
     public Action action() {

@@ -9,6 +9,8 @@ import com.github.jsf.scanners.delimiters.Delimiter;
 import com.github.jsf.scanners.delimiters.StringDelimiter;
 import com.github.jsf.scanners.impls.SplitterScanner;
 import com.github.jsf.text.Text;
+import com.github.utilities.beans.optionals.OptionalValue;
+
 import java.util.*;
 
 public class MapType extends ParameterType<Map<String, Object>> {
@@ -21,16 +23,16 @@ public class MapType extends ParameterType<Map<String, Object>> {
     public static final StringDelimiter MAP_ASSIGNER_DEFAULT_VALUE = Delimiter.of("=");
 
     @Override
-    protected Optional<Map<String, Object>> _is(Text str, DPDelimiterSet set) {
-        Delimiter delimiter = set.retrieve(MAP_DELIMITER_ID).orElse(MAP_DELIMITER_DEFAULT_VALUE);
+    protected OptionalValue<Map<String, Object>> _is(Text str, DPDelimiterSet set) {
+        Delimiter delimiter = set.getValue(MAP_DELIMITER_ID).orElse(MAP_DELIMITER_DEFAULT_VALUE);
 
         if (str.startsWith(delimiter.open())
                 && str.endsWith(delimiter.close())) {
             Text text = str.subtext(1, str.length() - 1);
-            return Optional.of(parseValues(text, set));
+            return OptionalValue.of(parseValues(text, set));
         }
 
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 
     private Map<String, Object> parseValues(Text text, DPDelimiterSet set) {
@@ -58,12 +60,12 @@ public class MapType extends ParameterType<Map<String, Object>> {
     }
 
     private StringDelimiter getSplitter(DPDelimiterSet set) {
-        Delimiter delimiter = set.retrieve(MAP_SPLITTER_ID).orElse(MAP_SPLITTER_DEFAULT_VALUE);
+        Delimiter delimiter = set.getValue(MAP_SPLITTER_ID).orElse(MAP_SPLITTER_DEFAULT_VALUE);
         return delimiter instanceof StringDelimiter ? (StringDelimiter) delimiter : MAP_SPLITTER_DEFAULT_VALUE;
     }
 
     private StringDelimiter getAssigner(DPDelimiterSet set) {
-        Delimiter delimiter = set.retrieve(MAP_ASSIGNER_ID).orElse(MAP_ASSIGNER_DEFAULT_VALUE);
+        Delimiter delimiter = set.getValue(MAP_ASSIGNER_ID).orElse(MAP_ASSIGNER_DEFAULT_VALUE);
         return delimiter instanceof StringDelimiter ? (StringDelimiter) delimiter : MAP_ASSIGNER_DEFAULT_VALUE;
     }
 }

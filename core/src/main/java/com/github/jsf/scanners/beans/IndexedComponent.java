@@ -1,7 +1,7 @@
 package com.github.jsf.scanners.beans;
 
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 /**
  * An indexed component represent a portion of a text that contains the entire component,
@@ -24,8 +24,8 @@ public class IndexedComponent {
      */
     public IndexedComponent(Text component, int start, int end) {
         // If start > 0 check passes, the end cannot be minus then start, so the end index minus values is considered valid.
-        Preconditions.check(start >= 0, "The start index must be greater than or equal to 0");
-        Preconditions.check(start <= end, "The start index must be less than or equal to the end index");
+        Preconditions.ensure(start, start >= 0, "The start index must be greater than or equal to 0");
+        Preconditions.ensure(start, start <= end, "The start index must be less than or equal to the end index");
 
         this.component = component;
         this.range = new Range(start, end);

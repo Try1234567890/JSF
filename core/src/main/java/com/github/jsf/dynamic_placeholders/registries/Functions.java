@@ -1,13 +1,12 @@
 package com.github.jsf.dynamic_placeholders.registries;
 
-import com.github.jsf.dynamic_placeholders.components.impls.functions.Function;
-import com.github.jsf.dynamic_placeholders.components.impls.functions.Truncate;
-import com.github.jsf.dynamic_placeholders.names.UName;
 import com.github.jsf.dynamic_placeholders.components.ComponentsInfo;
-import com.github.utilities.validators.Preconditions;
+import com.github.jsf.dynamic_placeholders.components.impls.functions.*;
+import com.github.jsf.dynamic_placeholders.names.UName;
+import com.github.utilities.beans.optionals.OptionalValue;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.Map;
-import java.util.Optional;
 
 public class Functions extends ComponentsRegistry<Function> {
     private Functions() {
@@ -23,24 +22,24 @@ public class Functions extends ComponentsRegistry<Function> {
     }
 
     public static Functions newCondition(UName name, java.util.function.Function<ComponentsInfo, Function> function) {
-        Preconditions.parameterNotNull(function, "function");
+        Preconditions.notNullArgument(function, "function");
         getInstance().register(name, function);
         return getInstance();
     }
 
-    public static Optional<java.util.function.Function<ComponentsInfo, Function>> getFunction(UName name) {
-        return getInstance().retrieve(Preconditions.parameterNotNull(name, "name"));
+    public static OptionalValue<java.util.function.Function<ComponentsInfo, Function>> getFunction(UName name) {
+        return getInstance().getValue(Preconditions.notNullArgument(name, "name"));
     }
 
-    public static Optional<java.util.function.Function<ComponentsInfo, Function>> getFunction(String name) {
-        Preconditions.parameterNotNull(name, "name");
+    public static OptionalValue<java.util.function.Function<ComponentsInfo, Function>> getFunction(String name) {
+        Preconditions.notNullArgument(name, "name");
 
-        for (Map.Entry<UName, java.util.function.Function<ComponentsInfo, Function>> entry : getInstance().entries()) {
+        for (Map.Entry<UName, java.util.function.Function<ComponentsInfo, Function>> entry : getInstance()) {
             UName actionName = entry.getKey();
 
-            if (actionName.is(name)) return Optional.ofNullable(entry.getValue());
+            if (actionName.is(name)) return OptionalValue.of(entry.getValue());
         }
 
-        return Optional.empty();
+        return OptionalValue.empty();
     }
 }

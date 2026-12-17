@@ -1,10 +1,15 @@
-version = '1.0.1'
+version = '1.0.3'
 
 
 dependencies {
-    implementation('com.github.try.jsf:colors:1.0.4')
+    compileOnly('com.github.try:utilities:1.1.5')
+    compileOnly(project(":colors"))
+
+    testImplementation('com.github.try:utilities:1.1.5')
+    testImplementation(project(":colors"))
 
     testImplementation(platform('org.junit:junit-bom:5.11.0'))
     testImplementation('org.junit.jupiter:junit-jupiter')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+
 }

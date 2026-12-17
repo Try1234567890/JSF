@@ -20,6 +20,11 @@ public class AlternateCase implements TextCase {
     }
 
     @Override
+    public boolean hasCase(String text) {
+        return isAlternateCase(text);
+    }
+
+    @Override
     public String[] toSpaceCase(String text) {
         return getWords(text, ' ');
     }

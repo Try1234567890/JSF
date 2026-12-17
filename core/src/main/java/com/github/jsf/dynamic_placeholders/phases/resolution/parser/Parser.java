@@ -5,9 +5,9 @@ import com.github.jsf.dynamic_placeholders.phases.resolution.lexer.tokens.Token;
 import com.github.jsf.dynamic_placeholders.phases.resolution.lexer.tokens.TokenType;
 import com.github.jsf.dynamic_placeholders.phases.resolution.lexer.tokens.Tokens;
 import com.github.jsf.dynamic_placeholders.phases.resolution.scanner.beans.DPDelimiterSet;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -17,8 +17,8 @@ public abstract class Parser<C extends Component<?>> {
     private int index;
 
     protected Parser(Tokens tokens, DPDelimiterSet delimiters) {
-        this.tokens = Preconditions.parameterNotNull(tokens, "tokens");
-        this.delimiters = Preconditions.parameterNotNull(delimiters, "delimiters");
+        this.tokens = Preconditions.notNullArgument(tokens, "tokens");
+        this.delimiters = Preconditions.notNullArgument(delimiters, "delimiters");
         this.index = 0;
     }
 
@@ -40,12 +40,12 @@ public abstract class Parser<C extends Component<?>> {
         return tokens.at(index++);
     }
 
-    public Optional<Token> nextTokenAs(TokenType type) {
+    public OptionalValue<Token> nextTokenAs(TokenType type) {
         Token token = nextToken();
         if (token == null ||
                 !token.type().equals(type))
-            return Optional.empty();
-        else return Optional.of(token);
+            return OptionalValue.empty();
+        else return OptionalValue.of(token);
     }
 
     public <E extends Throwable> Token nextTokenAs(TokenType type, Function<Token, E> differentType) throws E {

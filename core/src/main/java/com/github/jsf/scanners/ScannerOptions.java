@@ -2,7 +2,7 @@ package com.github.jsf.scanners;
 
 import com.github.jsf.scanners.delimiters.Delimiter;
 import com.github.utilities.options.SetOption;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -18,7 +18,7 @@ public class ScannerOptions {
 
 
     public ScannerOptions newExcluder(Delimiter delimiter) {
-        EXCLUDERS.add(Preconditions.parameterNotNull(delimiter, "delimiter"));
+        EXCLUDERS.add(Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 }

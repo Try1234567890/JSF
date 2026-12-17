@@ -8,7 +8,7 @@ import com.github.jsf.scanners.IllegalComponentException;
 import com.github.jsf.scanners.beans.IndexedComponent;
 import com.github.jsf.scanners.delimiters.Delimiter;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public abstract class Lexer {
     private final IndexedComponent component;
@@ -21,10 +21,10 @@ public abstract class Lexer {
     public Lexer(IndexedComponent component,
                  Delimiter delimiter,
                  DPDelimiterSet set) {
-        this.component = Preconditions.parameterNotNull(component, "component");
+        this.component = Preconditions.notNullArgument(component, "component");
         this.text = component.getComponent();
-        this.delimiter = Preconditions.parameterNotNull(delimiter, "delimiter");
-        this.set = Preconditions.parameterNotNull(set, "set");
+        this.delimiter = Preconditions.notNullArgument(delimiter, "delimiter");
+        this.set = Preconditions.notNullArgument(set, "set");
         this.tokens = new Tokens(component.range());
     }
 

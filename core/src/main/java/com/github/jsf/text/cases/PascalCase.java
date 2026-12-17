@@ -12,6 +12,11 @@ public class PascalCase implements TextCase {
     }
 
     @Override
+    public boolean hasCase(String text) {
+        return isPascalCase(text);
+    }
+
+    @Override
     public String[] toSpaceCase(String text) {
         if (text.isEmpty()) return new String[0];
         Set<String> words = new HashSet<>();

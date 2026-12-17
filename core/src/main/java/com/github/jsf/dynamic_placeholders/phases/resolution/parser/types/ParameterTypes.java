@@ -4,13 +4,12 @@ import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.contai
 import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.containers.MapType;
 import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.numbers.*;
 import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.text.CharType;
-import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.text.StringType;
-import com.github.utilities.registries.CollectionRegistry;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
+import com.github.utilities.registries.RegistrySet;
 
 import java.util.Collection;
 
-public class ParameterTypes extends CollectionRegistry<ParameterType<?>> {
+public class ParameterTypes extends RegistrySet<ParameterType<?>> {
     private ParameterTypes() {
         super();
         register(new ListType());
@@ -38,11 +37,11 @@ public class ParameterTypes extends CollectionRegistry<ParameterType<?>> {
     }
 
     public static void newType(ParameterType<?> type) {
-        getInstance().register(Preconditions.parameterNotNull(type, "type"));
+        getInstance().register(Preconditions.notNullArgument(type, "type"));
     }
 
     public static Collection<ParameterType<?>> all() {
-        return getInstance().asCollection();
+        return getInstance().get();
     }
 }
 

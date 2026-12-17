@@ -6,21 +6,21 @@ import com.github.jsf.scanners.ScannerOptions;
 import com.github.jsf.scanners.beans.IndexedComponent;
 import com.github.jsf.scanners.delimiters.Delimiter;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public class DelimiterScanner extends Scanner<IndexedComponent> {
     private final Delimiter delimiter;
 
     public DelimiterScanner(Text text, ScannerOptions options, Delimiter delimiter) throws NullPointerException, IllegalArgumentException {
         super(text, options);
-        this.delimiter = Preconditions.parameterNotNull(delimiter, "delimiter");
+        this.delimiter = Preconditions.notNullArgument(delimiter, "delimiter");
     }
 
     public DelimiterScanner(Text text, Delimiter delimiter) throws NullPointerException, IllegalArgumentException {
         super(text);
-        this.delimiter = Preconditions.parameterNotNull(delimiter, "delimiter");
+        this.delimiter = Preconditions.notNullArgument(delimiter, "delimiter");
     }
 
 
@@ -37,7 +37,7 @@ public class DelimiterScanner extends Scanner<IndexedComponent> {
     }
 
     @Override
-    public Optional<IndexedComponent> scanFirst(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedComponent> scanFirst(int offset, int length) throws IllegalComponentException {
         Delimiter[] excluders = options().EXCLUDERS.toArray(new Delimiter[0]);
         Text text = text();
         String open = open(), close = close();
@@ -48,7 +48,7 @@ public class DelimiterScanner extends Scanner<IndexedComponent> {
     }
 
     @Override
-    public Optional<IndexedComponent> scanLast(int offset, int length) throws IllegalComponentException {
+    public OptionalValue<IndexedComponent> scanLast(int offset, int length) throws IllegalComponentException {
         Delimiter[] excluders = options().EXCLUDERS.toArray(new Delimiter[0]);
         Text text = text();
         String open = open(), close = close();
@@ -58,10 +58,10 @@ public class DelimiterScanner extends Scanner<IndexedComponent> {
         return create(tail, head);
     }
 
-    protected Optional<IndexedComponent> create(int tail, int head) {
+    protected OptionalValue<IndexedComponent> create(int tail, int head) {
         if (tail == -1) {
             // No component is found.
-            return Optional.empty();
+            return OptionalValue.empty();
         }
 
         Text text = text();
@@ -77,7 +77,7 @@ public class DelimiterScanner extends Scanner<IndexedComponent> {
         }
 
         Text subtext = text.subtext(tail, head);
-        return Optional.of(new IndexedComponent(subtext, tail, head));
+        return OptionalValue.of(new IndexedComponent(subtext, tail, head));
     }
 
     @Override

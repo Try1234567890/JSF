@@ -1,11 +1,11 @@
 package com.github.jsf.scanners.delimiters;
 
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public record IdentifierDelimiter(String value) implements Delimiter {
 
     public IdentifierDelimiter(String value) {
-        this.value = Delimiter.containsOnlyAllowedCharacters(Preconditions.parameterNotNull(value, "value").trim(), ILLEGAL_CHARS);
+        this.value = Delimiter.containsOnlyAllowedCharacters(Preconditions.notNullArgument(value, "value").trim(), ILLEGAL_CHARS);
     }
 
     @Override

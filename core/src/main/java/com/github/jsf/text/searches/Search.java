@@ -6,7 +6,7 @@ import com.github.jsf.text.searches.delimiters.LinearCharacterSearchWithDelimite
 import com.github.jsf.text.searches.delimiters.LinearSequenceSearchWithDelimiters;
 import com.github.jsf.text.searches.delimiters.ReverseCharacterSearchWithDelimiters;
 import com.github.jsf.text.searches.delimiters.ReverseSequenceSearchWithDelimiters;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public abstract class Search {
     private final char[] text;
@@ -14,10 +14,10 @@ public abstract class Search {
     private final int length;
 
     protected Search(char[] text, int offset, int length) {
-        this.text = Preconditions.parameterNotNull(text, "text");
-        Preconditions.check(offset >= 0, "offset must be >= 0. Offset: " + offset);
-        Preconditions.check(length <= text.length, "length must be <= text.length. Length: " + length + " text.len: " + text.length);
-        Preconditions.check(offset < length, "offset must be < length. Offset: " + offset + " length: " + length);
+        this.text = Preconditions.notNullArgument(text, "text");
+        Preconditions.ensure(offset, offset >= 0, "offset must be >= 0. Offset: " + offset);
+        Preconditions.ensure(length, length <= text.length, "length must be <= text.length. Length: " + length + " text.len: " + text.length);
+        Preconditions.ensure(offset, offset < length, "offset must be < length. Offset: " + offset + " length: " + length);
 
         this.offset = offset;
         this.length = length;
@@ -48,11 +48,11 @@ public abstract class Search {
     }
 
     public static LinearSequenceSearchWithDelimiters linear(String text, String sequence, int offset, int length, Delimiter... delimiters) {
-        return LinearSequenceSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), sequence, offset, length, delimiters);
+        return LinearSequenceSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), sequence, offset, length, delimiters);
     }
 
     public static LinearSequenceSearchWithDelimiters linear(Text text, String sequence, int offset, int length, Delimiter... delimiters) {
-        return LinearSequenceSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), sequence, offset, length, delimiters);
+        return LinearSequenceSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), sequence, offset, length, delimiters);
     }
 
     public static LinearCharacterSearchWithDelimiters linear(char[] text, char character, int offset, int length, Delimiter... delimiters) {
@@ -60,11 +60,11 @@ public abstract class Search {
     }
 
     public static LinearCharacterSearchWithDelimiters linear(String text, char character, int offset, int length, Delimiter... delimiters) {
-        return LinearCharacterSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), character, offset, length, delimiters);
+        return LinearCharacterSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), character, offset, length, delimiters);
     }
 
     public static LinearCharacterSearchWithDelimiters linear(Text text, char character, int offset, int length, Delimiter... delimiters) {
-        return LinearCharacterSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), character, offset, length, delimiters);
+        return LinearCharacterSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), character, offset, length, delimiters);
     }
 
     public static ReverseSequenceSearchWithDelimiters reverse(char[] text, String sequence, int offset, int length, Delimiter... delimiters) {
@@ -72,11 +72,11 @@ public abstract class Search {
     }
 
     public static ReverseSequenceSearchWithDelimiters reverse(String text, String sequence, int offset, int length, Delimiter... delimiters) {
-        return ReverseSequenceSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), sequence, offset, length, delimiters);
+        return ReverseSequenceSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), sequence, offset, length, delimiters);
     }
 
     public static ReverseSequenceSearchWithDelimiters reverse(Text text, String sequence, int offset, int length, Delimiter... delimiters) {
-        return ReverseSequenceSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), sequence, offset, length, delimiters);
+        return ReverseSequenceSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), sequence, offset, length, delimiters);
     }
 
     public static ReverseCharacterSearchWithDelimiters reverse(char[] text, char character, int offset, int length, Delimiter... delimiters) {
@@ -84,11 +84,11 @@ public abstract class Search {
     }
 
     public static ReverseCharacterSearchWithDelimiters reverse(String text, char character, int offset, int length, Delimiter... delimiters) {
-        return ReverseCharacterSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), character, offset, length, delimiters);
+        return ReverseCharacterSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), character, offset, length, delimiters);
     }
 
     public static ReverseCharacterSearchWithDelimiters reverse(Text text, char character, int offset, int length, Delimiter... delimiters) {
-        return ReverseCharacterSearchWithDelimiters.of(Preconditions.parameterNotNull(text, "text").toCharArray(), character, offset, length, delimiters);
+        return ReverseCharacterSearchWithDelimiters.of(Preconditions.notNullArgument(text, "text").toCharArray(), character, offset, length, delimiters);
     }
 
     /**

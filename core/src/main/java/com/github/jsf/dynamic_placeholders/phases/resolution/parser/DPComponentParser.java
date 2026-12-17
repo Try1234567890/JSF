@@ -11,8 +11,7 @@ import com.github.jsf.dynamic_placeholders.phases.resolution.scanner.beans.DPDel
 import com.github.jsf.dynamic_placeholders.registries.ComponentsRegistry;
 import com.github.jsf.scanners.IllegalComponentException;
 import com.github.jsf.text.Text;
-import com.github.utilities.validators.Preconditions;
-import com.github.utilities.validators.ValidationUtils;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,9 +28,9 @@ public class DPComponentParser<C extends Component<?>> extends Parser<C> {
                                 TokenType close,
                                 ComponentsRegistry<C> registry) {
         super(tokens, delimiters);
-        this.open = Preconditions.parameterNotNull(open, "open");
-        this.close = Preconditions.parameterNotNull(close, "close");
-        this.registry = Preconditions.parameterNotNull(registry, "registry");
+        this.open = Preconditions.notNullArgument(open, "open");
+        this.close = Preconditions.notNullArgument(close, "close");
+        this.registry = Preconditions.notNullArgument(registry, "registry");
     }
 
     @Override
@@ -84,13 +83,13 @@ public class DPComponentParser<C extends Component<?>> extends Parser<C> {
 
     private String paramName(Token identifier, int currParamPos) {
         return identifier.value()
-                .filter(ValidationUtils::isNotBlank)
+                .filter(str -> !str.isEmpty())
                 .orElseThrow(() -> new UnexpectedTokenException("The identifier of the " + currParamPos + " parameter is null or empty."));
     }
 
     private ParameterType.Type paramValue(Token valueToken, String identifier) {
         return valueToken.value()
-                .filter(ValidationUtils::isNotBlank)
+                .filter(str -> !str.isEmpty())
                 .map(par -> ParameterType.typize(Text.of(par), delimiters()))
                 .orElseThrow(() -> new UnexpectedTokenException("The value of the \"" + identifier + "\" parameter is null or empty."));
     }

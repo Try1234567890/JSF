@@ -3,7 +3,7 @@ package com.github.jsf.dynamic_placeholders.components.impls.actions;
 import com.github.jsf.dynamic_placeholders.components.ComponentsInfo;
 import com.github.jsf.dynamic_placeholders.names.UName;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 import java.util.Random;
 
 public class RandomNumber extends Action {
@@ -18,8 +18,8 @@ public class RandomNumber extends Action {
 
     @Override
     public String evaluate() {
-        Optional<Double> min = as(MIN, Number.class).map(Number::doubleValue);
-        Optional<Double> max = as(MAX, Number.class).map(Number::doubleValue);
+        OptionalValue<Double> min = as(MIN, Number.class).map(Number::doubleValue);
+        OptionalValue<Double> max = as(MAX, Number.class).map(Number::doubleValue);
 
         if (min.isPresent() && max.isPresent())
             return String.valueOf(RANDOM.nextDouble(min.get(), max.get()));

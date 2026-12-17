@@ -1,7 +1,7 @@
 package com.github.jsf;
 
 
-import com.github.utilities.ClassUtils;
+import com.github.utilities.cls.ClassUtils;
 
 public class TestHelper {
 
@@ -11,7 +11,7 @@ public class TestHelper {
     public static void sendHeader() {
         System.out.println();
         System.out.println();
-        String testName = " " + ClassUtils.getCallerInfo("Line: {{LineNumber}} | Name: {{ClassName}} >> {{MethodName}}") + " ";
+        String testName = " " + ClassUtils.getCallerInfo("Line: {{LineNumber}} | Name: {{ClassName}} >> {{MethodName}}", 1) + " ";
 
         String separatorDel = "||";
         String separator = separatorDel + "-".repeat(testName.length()) + separatorDel;

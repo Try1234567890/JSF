@@ -1,27 +1,28 @@
 package com.github.jsf.text.cases;
 
-import com.github.utilities.validators.Preconditions;
-import org.jetbrains.annotations.NotNull;
+import com.github.utilities.preconditions.Preconditions;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.function.Predicate;
 
 public interface TextCase {
 
     static boolean areEquals(TextCase one, TextCase two) {
-        return Preconditions.simpleParameterNotNull(one, "one").getClass()
-                .equals(Preconditions.simpleParameterNotNull(two, "two").getClass());
+        return Preconditions.notNullArgument(one, "one").getClass()
+                .equals(Preconditions.notNullArgument(two, "two").getClass());
     }
 
     static TextCase of(String text) {
-        for (Map.Entry<Predicate<String>, TextCase> textCase : TextCases.getInstance().entries()) {
-            Predicate<String> predicate = textCase.getKey();
-            if (predicate.test(text))
-                return textCase.getValue();
-        }
-        return new UnknownCase();
+        return TextCases.getInstance().detect(text).orElseGet(UnknownCase::get);
     }
+
+    /**
+     * Checks if the given {@code text} is written in this case.
+     *
+     * @param text the text to check
+     * @return {@code true} if it is written in this case, otherwise {@code false}
+     */
+    boolean hasCase(String text);
 
     /**
      * Converts the given {@code text} to space case.
@@ -60,7 +61,7 @@ public interface TextCase {
      * @param delimiter the delimiter used to split the words
      * @return A new array containing the parts of the text
      */
-    default String[] getWords(@NotNull String text, char delimiter) {
+    default String[] getWords(String text, char delimiter) {
         if (text.isEmpty()) return new String[0];
         List<String> words = new ArrayList<>();
         int tail = -1, head;

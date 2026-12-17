@@ -2,15 +2,15 @@ package com.github.jsf.dynamic_placeholders.components;
 
 import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.ParameterType;
 
-import java.util.Optional;
+import com.github.utilities.beans.optionals.OptionalValue;
 
 public record Parameter<T>(String name, ParameterType<T> type, T value) {
 
-    public <O_T> Optional<O_T> as(Class<O_T> type) {
+    public <O_T> OptionalValue<O_T> value(Class<O_T> type) {
         if (type.isInstance(value)) {
-            return Optional.of(type.cast(value));
+            return OptionalValue.of(type.cast(value));
         } else {
-            return type().as(value, type).or(Optional::empty);
+            return type().as(value, type).or(OptionalValue::empty);
         }
     }
 

@@ -6,7 +6,7 @@ import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.contai
 import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.others.colors.ARGBColorType;
 import com.github.jsf.dynamic_placeholders.phases.resolution.parser.types.others.colors.HexColorType;
 import com.github.jsf.scanners.delimiters.*;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public class DPDelimiterSet extends DelimiterSet {
     public static final UName PLACEHOLDER_ID = new UName("PLACEHOLDER");
@@ -46,74 +46,74 @@ public class DPDelimiterSet extends DelimiterSet {
     }
 
     public DPDelimiterSet forPlaceholders(Delimiter delimiter) {
-        register(PLACEHOLDER_ID, Preconditions.parameterNotNull(delimiter, "delimiter"));
+        register(PLACEHOLDER_ID, Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 
     public Delimiter getPlaceholders() {
-        return retrieve(PLACEHOLDER_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
+        return getValue(PLACEHOLDER_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
                 " doesn't contains the placeholder delimiter with ID " + PLACEHOLDER_ID));
     }
 
     public DPDelimiterSet forFunctions(Delimiter delimiter) {
-        register(FUNCTION_ID, Preconditions.parameterNotNull(delimiter, "delimiter"));
+        register(FUNCTION_ID, Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 
     public Delimiter getFunctions() {
-        return retrieve(FUNCTION_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
+        return getValue(FUNCTION_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
                 " doesn't contains the function delimiter with ID " + FUNCTION_ID));
     }
 
     public DPDelimiterSet forConditions(Delimiter delimiter) {
-        register(CONDITION_ID, Preconditions.parameterNotNull(delimiter, "delimiter"));
+        register(CONDITION_ID, Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 
     public Delimiter getConditions() {
-        return retrieve(CONDITION_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
+        return getValue(CONDITION_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
                 " doesn't contains the condition delimiter with ID " + CONDITION_ID));
     }
 
     public DPDelimiterSet forActions(Delimiter delimiter) {
-        register(ACTION_ID, Preconditions.parameterNotNull(delimiter, "delimiter"));
+        register(ACTION_ID, Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 
     public Delimiter getActions() {
-        return retrieve(ACTION_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
+        return getValue(ACTION_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
                 " doesn't contains the action delimiter with ID " + ACTION_ID));
     }
 
     public DPDelimiterSet forParams(Delimiter delimiter) {
-        register(PARAMS_ID, Preconditions.parameterNotNull(delimiter, "delimiter"));
+        register(PARAMS_ID, Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 
     public Delimiter getParams() {
-        return retrieve(PARAMS_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
+        return getValue(PARAMS_ID).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
                 " doesn't contains the params delimiter with ID " + PARAMS_ID));
     }
 
     public DPDelimiterSet forParamsSplitter(StringDelimiter delimiter) {
-        register(PARAMS_SPLITTER_ID, Preconditions.parameterNotNull(delimiter, "delimiter"));
+        register(PARAMS_SPLITTER_ID, Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 
     public StringDelimiter getParamsSplitter() {
-        return retrieve(PARAMS_SPLITTER_ID)
+        return getValue(PARAMS_SPLITTER_ID)
                 .filter(del -> del instanceof StringDelimiter)
                 .map(del -> (StringDelimiter) del).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
                         " doesn't contains the params splitter delimiter with ID " + PARAMS_SPLITTER_ID + " or is not a StringDelimiter"));
     }
 
     public DPDelimiterSet forParamsAssigner(StringDelimiter delimiter) {
-        register(PARAMS_ASSIGNER_ID, Preconditions.parameterNotNull(delimiter, "delimiter"));
+        register(PARAMS_ASSIGNER_ID, Preconditions.notNullArgument(delimiter, "delimiter"));
         return this;
     }
 
     public StringDelimiter getParamsAssigner() {
-        return retrieve(PARAMS_ASSIGNER_ID)
+        return getValue(PARAMS_ASSIGNER_ID)
                 .filter(del -> del instanceof StringDelimiter)
                 .map(del -> (StringDelimiter) del).orElseThrow(() -> new IllegalDelimiterException("This set of delimiters " + this +
                         " doesn't contains the params assigner delimiter with ID " + PARAMS_ASSIGNER_ID + " or is not a StringDelimiter"));

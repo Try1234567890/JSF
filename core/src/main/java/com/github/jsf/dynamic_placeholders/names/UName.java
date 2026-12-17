@@ -1,6 +1,6 @@
 package com.github.jsf.dynamic_placeholders.names;
 
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -36,9 +36,9 @@ public class UName {
      * @throws IllegalArgumentException if the {@code name} is null or empty.
      */
     public UName(String id, String... aliases) {
-        Preconditions.parameterNotNull(id, "name");
+        Preconditions.notNullArgument(id, "name");
         this.id = id;
-        this.aliases = Preconditions.simpleNotNull(aliases, new String[0]);
+        this.aliases = Preconditions.notNullWithDefault(aliases, () -> new String[0]);
         this.aliasesSet = new HashSet<>(Arrays.asList(aliases));
     }
 

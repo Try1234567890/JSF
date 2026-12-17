@@ -13,6 +13,11 @@ public class CamelCase implements TextCase {
     }
 
     @Override
+    public boolean hasCase(String text) {
+        return isCamelCase(text);
+    }
+
+    @Override
     public String[] toSpaceCase(String text) {
         if (text.isEmpty()) return new String[0];
         Set<String> words = new HashSet<>();

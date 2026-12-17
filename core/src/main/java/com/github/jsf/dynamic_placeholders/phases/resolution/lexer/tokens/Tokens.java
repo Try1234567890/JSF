@@ -1,7 +1,7 @@
 package com.github.jsf.dynamic_placeholders.phases.resolution.lexer.tokens;
 
 import com.github.jsf.scanners.beans.Range;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,8 +13,8 @@ public final class Tokens {
 
 
     public Tokens(List<Token> tokens, Range range) {
-        this.tokens = Preconditions.simpleParameterNotNull(tokens, "tokens");
-        this.range = Preconditions.simpleParameterNotNull(range, "range");
+        this.tokens = Preconditions.notNullArgument(tokens, "tokens");
+        this.range = Preconditions.notNullArgument(range, "range");
     }
     public Tokens(Range range) {
         this(new ArrayList<>(), range);
@@ -33,22 +33,22 @@ public final class Tokens {
     }
 
     public void newToken(Token token) {
-        Preconditions.simpleParameterNotNull(token, "token");
+        Preconditions.notNullArgument(token, "token");
         tokens.add(token);
     }
 
     public void newTokens(Collection<Token> tokens) {
-        Preconditions.simpleParameterNotNull(tokens, "tokens");
+        Preconditions.notNullArgument(tokens, "tokens");
         this.tokens.addAll(tokens);
     }
 
     public void newTokens(Tokens tokens) {
-        Preconditions.simpleParameterNotNull(tokens, "tokens");
+        Preconditions.notNullArgument(tokens, "tokens");
         this.tokens.addAll(tokens.tokens);
     }
 
     public void newTokens(Token... tokens) {
-        Preconditions.simpleParameterNotNull(tokens, "tokens");
+        Preconditions.notNullArgument(tokens, "tokens");
         this.tokens.addAll(List.of(tokens));
     }
 
