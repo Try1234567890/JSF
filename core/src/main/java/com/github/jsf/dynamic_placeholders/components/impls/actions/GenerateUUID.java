@@ -3,11 +3,11 @@ package com.github.jsf.dynamic_placeholders.components.impls.actions;
 import com.github.jsf.dynamic_placeholders.components.ComponentsInfo;
 import com.github.jsf.dynamic_placeholders.names.UName;
 
-public class UUID extends Action {
+public class GenerateUUID extends Action {
     public static final UName ID = new UName("uuid");
     public static final UName UPPERCASE = new UName("uppercase", "upper", "u");
 
-    public UUID(ComponentsInfo infos) {
+    public GenerateUUID(ComponentsInfo infos) {
         super(ID, infos);
     }
 

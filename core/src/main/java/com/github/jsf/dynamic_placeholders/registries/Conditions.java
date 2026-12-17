@@ -11,7 +11,13 @@ import java.util.function.Function;
 
 public class Conditions extends ComponentsRegistry<Condition> {
     private Conditions() {
+        register(IfContains.ID, IfContains::new);
         register(IfDate.ID, IfDate::new);
+        register(IfEnv.ID, IfEnv::new);
+        register(IfFileExists.ID, IfFileExists::new);
+        register(IfNumber.ID, IfNumber::new);
+        register(IfProperty.ID, IfProperty::new);
+        register(IfTime.ID, IfTime::new);
     }
 
     private record Holder() {

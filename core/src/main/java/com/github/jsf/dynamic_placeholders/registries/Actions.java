@@ -13,11 +13,16 @@ public class Actions extends ComponentsRegistry<Action> {
     private Actions() {
         register(Console.ID, Console::new);
         register(Env.ID, Env::new);
+        register(GenerateUUID.ID, GenerateUUID::new);
+        register(Hash.ID, Hash::new);
+        register(HttpGet.ID, HttpGet::new);
         register(NowDate.ID, NowDate::new);
         register(NowTime.ID, NowTime::new);
         register(Property.ID, Property::new);
+        register(RandomChoice.ID, RandomChoice::new);
         register(RandomNumber.ID, RandomNumber::new);
         register(ReadFile.ID, ReadFile::new);
+        register(WriteFile.ID, WriteFile::new);
     }
 
     private record Holder() {

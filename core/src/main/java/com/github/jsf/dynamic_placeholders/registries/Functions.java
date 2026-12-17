@@ -10,7 +10,17 @@ import java.util.Map;
 
 public class Functions extends ComponentsRegistry<Function> {
     private Functions() {
+        register(Base64Encode.ID, Base64Encode::new);
+        register(DefaultIfEmpty.ID, DefaultIfEmpty::new);
+        register(LowerCase.ID, LowerCase::new);
+        register(PrefixSuffix.ID, PrefixSuffix::new);
+        register(RegexExtract.ID, RegexExtract::new);
+        register(Replace.ID, Replace::new);
+        register(Split.ID, Split::new);
+        register(Trim.ID, Trim::new);
         register(Truncate.ID, Truncate::new);
+        register(UpperCase.ID, UpperCase::new);
+        register(UrlEncode.ID, UrlEncode::new);
     }
 
     private record Holder() {
