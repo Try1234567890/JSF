@@ -1,7 +1,7 @@
 package com.github.jsf.color.validator;
 
 import com.github.jsf.color.exceptions.InvalidColorException;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public class ARGBValidator implements ColorValidator<int[]> {
 
@@ -28,7 +28,7 @@ public class ARGBValidator implements ColorValidator<int[]> {
      */
     @Override
     public int[] validate(int[] color) throws InvalidColorException {
-        Preconditions.parameterNotNull(color, "color");
+        Preconditions.notNullArgument(color, "color");
         // [AA, RR, GG, BB] = 4 length
         if (color.length == 4) {
             int a = color[0];

@@ -1,7 +1,7 @@
 package com.github.jsf.color.validator;
 
 import com.github.jsf.color.exceptions.InvalidColorException;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public class  StringHexValidator implements ColorValidator<String> {
     // Include only the upper case letter because during the normalization the string is upper-cased.
@@ -33,7 +33,7 @@ public class  StringHexValidator implements ColorValidator<String> {
      */
     @Override
     public String validate(String hex) throws InvalidColorException {
-        Preconditions.parameterNotNull(hex, "hex");
+        Preconditions.notNullArgument(hex, "hex");
         String color = normalize(hex);
         int length = color.length();
 

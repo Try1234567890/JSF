@@ -1,7 +1,7 @@
 package com.github.jsf.color.validator;
 
 import com.github.jsf.color.exceptions.InvalidColorException;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public class DecimalValidator implements ColorValidator<Integer> {
     private DecimalValidator() {}
@@ -26,7 +26,7 @@ public class DecimalValidator implements ColorValidator<Integer> {
      */
     @Override
     public Integer validate(Integer color) throws InvalidColorException {
-        Preconditions.parameterNotNull(color, "color");
+        Preconditions.notNullArgument(color, "color");
         // Allows 0x00000000 through 0xFFFFFFFF
         if (!(Integer.compareUnsigned(color, 0) >= 0 &&
                 Integer.compareUnsigned(color, 0xFFFFFFFF) <= 0)) {

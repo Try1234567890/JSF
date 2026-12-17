@@ -1,7 +1,7 @@
 package com.github.jsf.color.validator;
 
 import com.github.jsf.color.exceptions.InvalidColorException;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public class IntegerHexValidator implements ColorValidator<Integer> {
 
@@ -33,7 +33,7 @@ public class IntegerHexValidator implements ColorValidator<Integer> {
      */
     @Override
     public Integer validate(Integer hex) throws InvalidColorException {
-        Preconditions.parameterNotNull(hex, "hex");
+        Preconditions.notNullArgument(hex, "hex");
         StringHexValidator.getInstance().validate(Integer.toHexString(hex));
         return hex;
     }

@@ -6,7 +6,7 @@ import com.github.jsf.color.ansi.ANSI4Bit;
 import com.github.jsf.color.ansi.ANSI8Bit;
 import com.github.jsf.color.converter.*;
 import com.github.jsf.color.exceptions.InvalidColorException;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 /**
  * This is class contains represent internally the color as ARGB (Alpha, Red, Green, Blue) model.
@@ -143,7 +143,7 @@ public class Color {
      * @throws InvalidColorException if the AWT color is not valid.
      */
     public static Color ofAWTColor(java.awt.Color color) {
-        Preconditions.parameterNotNull(color, "color");
+        Preconditions.notNullArgument(color, "color");
         // Validation are made in the constructor
         return ofARGB(new int[]{color.getAlpha(), color.getRed(), color.getGreen(), color.getBlue()});
     }

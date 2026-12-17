@@ -1,7 +1,7 @@
 package com.github.jsf.color.validator;
 
 import com.github.jsf.color.exceptions.InvalidColorException;
-import com.github.utilities.validators.Preconditions;
+import com.github.utilities.preconditions.Preconditions;
 
 public class HSB_HSLValidator implements ColorValidator<double[]> {
     private HSB_HSLValidator() {
@@ -31,7 +31,7 @@ public class HSB_HSLValidator implements ColorValidator<double[]> {
      */
     @Override
     public double[] validate(double[] color) throws InvalidColorException {
-        Preconditions.parameterNotNull(color, "color");
+        Preconditions.notNullArgument(color, "color");
         if (color.length != 3) {
             throw new InvalidColorException("The HSB color must be an array of 3 integers. Length: " + color.length);
         }
