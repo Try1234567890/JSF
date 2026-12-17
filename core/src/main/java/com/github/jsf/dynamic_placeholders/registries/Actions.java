@@ -22,6 +22,7 @@ public class Actions extends ComponentsRegistry<Action> {
         register(RandomChoice.ID, RandomChoice::new);
         register(RandomNumber.ID, RandomNumber::new);
         register(ReadFile.ID, ReadFile::new);
+        register(ThreadName.ID, ThreadName::new);
         register(WriteFile.ID, WriteFile::new);
     }
 
