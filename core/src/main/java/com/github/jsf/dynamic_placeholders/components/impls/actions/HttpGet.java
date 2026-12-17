@@ -1,7 +1,6 @@
 package com.github.jsf.dynamic_placeholders.components.impls.actions;
 
 import com.github.jsf.dynamic_placeholders.components.ComponentsInfo;
-import com.github.jsf.dynamic_placeholders.components.impls.actions.Action;
 import com.github.jsf.dynamic_placeholders.names.UName;
 
 import java.net.URI;
@@ -25,10 +24,9 @@ public class HttpGet extends Action {
                 new IllegalArgumentException("The parameter " + URL + " is needed for \"" + ID + "\" action"));
         int timeoutSeconds = as(TIMEOUT, Number.class).orElse(5).intValue();
 
-        try {
-            HttpClient client = HttpClient.newBuilder()
-                    .connectTimeout(Duration.ofSeconds(timeoutSeconds))
-                    .build();
+        try (HttpClient client = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(timeoutSeconds))
+                .build()) {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(urlStr))
                     .GET()
