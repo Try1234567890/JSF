@@ -1,4 +1,4 @@
-version = '1.0.3'
+version = '1.0.5'
 
 
 dependencies {
@@ -11,5 +11,11 @@ dependencies {
     testImplementation(platform('org.junit:junit-bom:5.11.0'))
     testImplementation('org.junit.jupiter:junit-jupiter')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+}
+
+tasks {
+    test {
+        mustRunAfter(":colors:shadowJar")
+    }
 
 }
